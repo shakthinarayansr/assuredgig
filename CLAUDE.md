@@ -10,14 +10,25 @@ All three live at the repo root. When they disagree, the one higher in this list
 
 | Doc | Owns | Status |
 |---|---|---|
-| `assuredcrew_pilot_brd_v2.md` | Pilot scope, business rules, open decisions | v2.0, 28 Aug 2026 — **supersedes** the v0.1 BRD set |
-| `assuredcrew_pilot_prd_v2.md` | Screens, journeys, states, copy intent, design system | v2.0, 28 Aug 2026 — **supersedes** the v0.1 PRD set |
+| `assuredcrew_pilot_brd_v2.2.md` | Pilot scope, business rules, open decisions | v2.2, 4 Dec 2026 — **supersedes** BRD v2.1 and v2.0 |
+| `assuredcrew_pilot_prd_v2.2.md` | Screens, journeys, states, copy intent, design system | v2.2, 4 Dec 2026 — **supersedes** PRD v2.1 and v2.0 |
 | `assuredgig_worker_app_trd_mvp.md` | How it is engineered: architecture, subsystems, API contract | v0.1, 10 Aug 2026 — **still valid**, see below |
 
-**The TRD was not superseded.** PRD v2 says so explicitly: v2 changes *what* is built and *what it
-looks like*, not *how* it is engineered. So the TRD remains authoritative on the outbox, the sync
-engine, the attendance integrity subsystem, auth and the API contract — except where §7 of this
-file records a v2 override.
+`assuredcrew_pilot_brd_v2.md` and `assuredcrew_pilot_prd_v2.md` (v2.0) stay at the root for
+reference only; v2.2 restates all of both. The v2.2 Markdown files are transcribed from
+`AssuredCrew_Pilot_BRD_v2.2.pdf` and `AssuredCrew_Pilot_PRD_v2.2.pdf` — where they differ, the PDF
+wins.
+
+**v2.2's approval rule** (BRD front matter): nothing *added* in v2.2 is `[D]` — none of the
+2 December additions has a recorded approval. Each enters as `[P]` or `[O]` and becomes `[D]` only
+on a recorded yes. No existing `[D]` rule changed; where a v2.2 proposal pulls against one, it is
+logged as an open decision and the `[D]` text stands. Pilot-optional additions sit behind flags that
+are off at pilot — build them flag-ready; do not treat them as committed scope.
+
+**The TRD was not superseded.** The PRD says so explicitly (v2.0 and again v2.2): it changes *what* is
+built and *what it looks like*, not *how* it is engineered. So the TRD remains authoritative on the
+outbox, the sync engine, the attendance integrity subsystem, auth and the API contract — except
+where §7 of this file records a v2 override.
 
 This file is the *standing context and decisions*. Deviations recorded here are deliberate
 amendments, not drift. Add new ones here rather than silently diverging.
@@ -72,7 +83,9 @@ The sibling repo `../assuredcrew` describes itself as a multi-flavour Flutter co
 partner + company + admin. **BRD v2 §4.2 says no business app is built**, and names the second
 surface as a *web operations console*. These cannot both be true. Either `assuredcrew` is being
 repurposed as the ops console, or it predates v2 and is stale. Resolve before either repo grows.
-Until then: do not import from, mirror, or refactor across it.
+Until then: do not import from, mirror, or refactor across it. PRD v2.2 §8 sharpens the conflict:
+**no partner app, partner login or partner dashboard, and no business login** — the AssuredCrew
+website is static and opens WhatsApp.
 
 ### Vocabulary
 
@@ -85,6 +98,16 @@ denote the same entities.
 
 > Worth confirming, because it is now three documents against one convention, and renaming `.arb`
 > keys after translation is the annoying kind of cheap.
+
+**⚠ v2.2 collision: "partner" now means someone else.** In BRD/PRD v2.2 a **Community Partner** is
+a third party who *refers* workers (BRD §5, §7.9: `PART-01`…`PART-05`, S-07 referral code, console
+C-16, `partner_console_enabled`, "partner ID", partner payouts). In this codebase `Partner` means the
+*worker* — as it did in the older *Registration, Login & Partner Profile BRD v0.1*, which BRD v2.2
+still cites for AUTH detail. So the documents themselves now use "partner" both ways. Code that
+handles referrals would need a name for a partner who is not a `Partner`. Until this is decided: do
+not introduce any referral entity named `Partner*`, and call the referrer `Referrer` in code (the
+referral code field, the stored partner ID). The real fix is choosing between keeping `Partner`
+for the worker or reverting to `Worker` — a decision for the team, not one to make inside a feature.
 
 ---
 
@@ -125,6 +148,11 @@ regardless of what it improves.
   are likely. Say the check-in needs review; ops adjudicates.
 - **Business identity is not stored before acceptance** (BR-03). The server does not send it and
   the client has no field populated to leak.
+- **No one stands between the worker and their pay** (PRD v2.2 principle 10, `[P]`). Any screen
+  involving a third party — a referral, a crew lead — restates it. A lead has no say over anyone's
+  pay and cannot check anyone in or out but themselves.
+- **There is no payment surface** (PRD v2.2 Open Decision 3, BR-01). No earnings totals, payout
+  status, or bank/UPI capture — whatever a design shows.
 
 ---
 
@@ -234,6 +262,10 @@ flutter pub get && flutter gen-l10n && dart run build_runner build
 - **`flutter_secure_storage` held at 10.x.** 11.x pulls a `compileSdk 37` requirement, and the SDK
   ships that platform as `android-37.0` while Gradle looks for `android-37`.
 - **Release builds still sign with the debug key.** Signing belongs to Codemagic (TRD §16).
+- **Type does not match PRD v2.2 §9.4.** The PRD now decides Poppins 500/600 for display, Anek
+  Latin for body, Anek Tamil for Tamil, loading only the current locale's script. `AppTokens` still
+  names General Sans, Noto Sans Tamil and JetBrains Mono (from the onboarding canvas), and none of
+  them is bundled. Change the families and bundle the fonts in one go, watching the 25 MB APK budget.
 - **There is no OpenAPI spec in this repo or a sibling.** Since the Dart client is generated and
   never hand-written, no networked feature can be finished until it exists. Work against a
   checked-in stub spec so the generator and the CI contract test are real from day one.
@@ -282,9 +314,11 @@ flutter pub get && flutter gen-l10n && dart run build_runner build
 
 ### Design system
 
-**The AssuredGig app palette (26 Sep 2026) supersedes PRD §9's amber-forward set** — see
-`ai_tools/memory/2026-09-26-app-palette-supersedes-prd-9.md`. Light and dark themes, chosen by the
-Partner in Profile (light · dark · same as phone), persisted and applied without restart.
+**PRD v2.2 §9 now specifies the palette this app already ships.** The 26 Sep 2026 app palette
+(`ai_tools/memory/2026-09-26-app-palette-supersedes-prd-9.md`) matched Colour System v1, which PRD
+v2.2 §9 adopts — tokens and status colours are identical, so there is nothing left to "supersede".
+Light and dark themes, following the phone by default, with a visible override in Profile
+(light · dark · same as phone), persisted and applied without restart.
 
 | Token | Light | Dark |
 |---|---|---|
@@ -296,10 +330,21 @@ Partner in Profile (light · dark · same as phone), persisted and applied witho
 
 Full set in `lib/core/theme/app_palette.dart`. Read colours through `AppPalette.of(context)`, never
 hex literals. Pastels are surfaces, never text. **`sos` red is for SOS and safety escalation
-only** — errors use `danger`. Every text/background pair is ≥ 4.5:1 (`test/theme_test.dart`). The
-shift card is the same in both themes: white body, blue band.
+only** — errors use `danger` (`[D]`, PRD v2.2 §9.3). Every text/background pair is ≥ 4.5:1,
+disabled text included (`test/theme_test.dart`). No warm pastels, no gradients. The shift card is
+the same in both themes (`[D]`): white body, `primary` band across the top with white text, ink
+text — pay is the brightest thing on screen.
 
-Type is unchanged and still unbundled: a Latin display face, and Anek / Noto Sans Tamil for Tamil.
+**Shift status colours are shared with the console and never redefined here** (§9.3):
+`success` = filled / confirmed / checked in · `warning` (amber) = at risk / **queued offline** /
+**integrity flag** · `danger` = no-show / failed. A queued offline check-in and an integrity flag
+are **amber, never red** (`[D]`) — one is a success, the other must not accuse. Two §9.3 states
+have no `AppPalette` token yet: **unconfirmed / pending** (`#4A5B75` on `#EEF2F7`) and **replaced**
+(`#0E4C92` on `#E7EEF8`, no dark values given). Add them, with dark pairs and contrast tests,
+before the first screen that shows either.
+
+Type: **Poppins 500/600 display, Anek Latin body, Anek Tamil for Tamil** (`[D]`, §9.4) — not yet
+what the code uses; see Known loose ends.
 
 ### Performance budgets (TRD §13)
 
@@ -319,7 +364,7 @@ peak memory ≤ 200 MB.
 
 ---
 
-## 7. What v2 changed for this app
+## 7. What v2 and v2.2 changed for this app
 
 The TRD predates BRD/PRD v2. Where they differ, v2 wins on *what* is built. Concretely:
 
@@ -344,14 +389,37 @@ The TRD predates BRD/PRD v2. Where they differ, v2 wins on *what* is built. Conc
 | **Offer content** | Headcount ("You + 5 others booked"), end time given its own weight, duration badge, verified-venue mark, women-only mark. (OFFER-06/07/08, SAFE-04/05) |
 | **Reliability standing** | Inactive during pilot (BRD §3). Showing a bare zero reads as a bad rating — say plainly that standing builds as shifts complete. (PROF-09, S-25) |
 
+### Added in v2.2 — all `[P]`, none approved yet
+
+BRD v2.2 §3 sets the pattern: **partners and crew leads are run by hand first** — referral code at
+signup, payouts in a spreadsheet, leads assigned on WhatsApp. Of the partner work, only two items are
+marked **"Built"** at pilot (BRD §7.9): the referral-code field (PART-02) and the no-charge notice
+plus its support route (PART-05). Crew-lead *app* screens are deferred; only the ops-set flag
+(LEAD-01) is built, and that is console work.
+
+| Area | Requirement |
+|---|---|
+| **Third-party no-charge line** | S-02: no one, including whoever referred you, can charge you to join or take a share of your pay. One sentence, **same weight as the free-to-join promise, before the number field** — not a footnote. (PART-05, acceptance criterion) |
+| **Referral code** | S-07: optional field, shown only when "referred by someone" is chosen. An unrecognised code is accepted, stored and flagged to ops — the worker sees **no error and is never blocked**, and is never told the referrer is "invalid". (PART-02, J-1) |
+| **Skill tags** | S-06: optional, skippable, from a configured list, no free text. Skipping must not read as failing a step. (PROF-10) |
+| **"Someone asked me for money"** | S-30: a second distinct, labelled option beside the women's support route. Goes to the Area Coordinator, two fields (who, when), confirms reporting will not affect offers. Falls back to WhatsApp to ops if it cannot send. (SUP-04, BR-19, J-8) |
+| **Integrity-flag copy** | S-16 adds: pay is not affected while the review happens. Earned pay is never forfeited automatically; a flag, dispute or suspected spoof goes to human review first (BR-23, CHK-03). This fits principle 3 — the client never decides a consequence. |
+| **Skilled roles** | Acting drivers, beauticians, mehndi are "coming soon" on the website only. A driver-licence check joins onboarding *when drivers launch* — not now. (BRD §4.2) |
+| **Crew lead** — behind `crew_lead_enabled`, **off at pilot** | Lead offer variant (S-12): premium on its own line under pay, never merged; three duty lines; states the lead cannot check anyone in, has no say over pay, and everyone's own SOS still works. Lead shift view S-32 inside shift detail — **no new tab** — first names and arrival status only, no phones, surnames, photos, history or location. "Someone's missing — tell ops" is one tap; a separate safety escalation (SAFE-07) sits beside, never in place of, global SOS. Lead check-out (S-18) adds one team finish time, stored beside each worker's own check-out, never replacing it. A lead never receives other workers' phone numbers and has no power to discipline, fine or dock pay. (LEAD-02/03/04, SAFE-07, BR-20, J-9) |
+
 ### Outbox row types
 
 TRD §5.2 lists eight. v2 adds work that must ride the same table: availability pattern, blackout
 windows, trusted contact, recruitment source, account-deletion request. Most fold into
-`profile_update`; decide deliberately rather than by accident when building phase 2.
+`profile_update`; decide deliberately rather than by accident when building phase 2. v2.2 adds
+skill tags and the referral code (both onboarding data) and, behind the flag, the lead's team
+finish time, which belongs with the lead's own check-out row.
 
 **SOS does not belong in the outbox.** A safety alert queued behind a retry backoff is not a safety
-alert. It needs its own immediate path with a visible failure state and a dialable fallback.
+alert. It needs its own immediate path with a visible failure state and a dialable fallback. The
+same holds for the crew lead's safety escalation (SAFE-07). The money-demand report (J-8) needs a
+deliberate choice: it has a specified fallback (WhatsApp to ops), so a visible failure that offers
+that fallback matters more than silent retry.
 
 ### ⚠ Unresolved: does SOS capture location?
 
@@ -373,12 +441,15 @@ built. Two readings:
    the **Play data-safety declaration** all have to change to match.
 
 Principle 5 (safety outranks flow) points at option 2. It is not a decision to make silently.
+**BRD v2.2 does not resolve it:** CHK-08 is still `[D]`, SAFE-01 still `[P]`, and NFR-07 still says
+location is captured only at attendance events.
 
 ### Screens
 
-PRD §4 specifies S-01 to S-31 with their states, and §5 the seven journeys. That is the build
-list — do not invent screens outside it. IA is three tabs (Shifts, History, Profile) plus shift
-detail and attendance, one level deep, plus global SOS.
+PRD v2.2 §4 specifies S-01 to S-32 with their states, and §5 the nine journeys (J-9 flagged off).
+That is the build list — do not invent screens outside it. IA is three tabs (Shifts, History,
+Profile) plus shift detail and attendance, one level deep, plus global SOS. The crew lead adds no
+tab. §11 lists the acceptance criteria the app is tested against.
 
 ---
 
@@ -395,13 +466,24 @@ BRD §13 is the register of record. Engineering-owned, or blocking app work:
 | 7 | Ratings individual or aggregate | Default: aggregate — less discouraging at pilot scale |
 | 10 | Maps provider | Independent of GPS check-in, which is settled |
 | 1, 2 | Labour-law opinions (women's night shifts; facilitator vs employer) | Ops guideline, not a system block, unless #1 resolves otherwise |
+| 3 | Payment timing — escrow earlier than Phase 2? (v2.2) | **Default: no payment surface. BR-01 stands.** A later one would touch S-14, S-18, S-26 |
+| 9 | Wage bands and pay floor (v2.2) | Config-served per state and role. Affects S-12 |
+| 14 | Lead segment (v2.2) | Roles are data; role order served from config. No screen change |
+| 16, 17 | Crew-lead premium and team size; legal status of partners and leads (v2.2) | `crew_lead_enabled` stays off until answered |
+| 12 | CERT-In incident-reporting readiness before any personal data is held (LEG-07, NFR-11) | **Founder-owned, but gates launch:** the app sends phone numbers, photos and check-in locations to our backend, so a live pilot needs an incident-response contact and process first |
+| 4 / LEG-04 | DPDP timeline | BRD v2.2 says the ~Nov 2026 enforcement stage has passed and was not re-checked. Confirm before relying on it |
+
+Founder/CA items with no app impact — aggregator status (11), welfare board (13), lead segment (14,
+roles are data so no screen changes), partner payouts (15), business fee (18), business dispute
+process (19) — live in BRD §13 and are not repeated here.
 
 Carried from TRD §17: **T-6** face-verification threshold (server-side; define before check-in
 ships) and **T-7** photo retention after sync (48 h, for dispute support).
 
-Feature flags served from config: `reliability_visible`, `rating_display_mode`, `docs_in_app`.
-Build the screens behind the flags, defaulted to the recommended branch, flippable without a
-release. **`browse_enabled` is not among them — it is gone.**
+Feature flags served from config: `reliability_visible`, `rating_display_mode`, `docs_in_app`, and
+from v2.2 `crew_lead_enabled` (off at pilot). `partner_console_enabled` (off) is console-only — the
+app does not read it. Build the screens behind the flags, defaulted to the recommended branch,
+flippable without a release. **`browse_enabled` is not among them — it is gone.**
 
 ---
 

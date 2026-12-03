@@ -1,13 +1,18 @@
 ---
-title: Colour comes from AppPalette — light and dark — not PRD §9 or the canvas tokens
+title: Colour comes from AppPalette — light and dark — which PRD v2.2 §9 now specifies
 status: active
 date: 2026-09-26
-decided_by: Shakthi (app palette handed over 2026-09-26)
+decided_by: Shakthi (app palette handed over 2026-09-26); ratified by PRD v2.2 §9 (2026-12-04)
 tags: [design-system, theme]
 supersedes: [../archives/2026-09-09-v2-palette-supersedes-prd-9.md]
 superseded_by: []
-links: []
+links: [../../assuredcrew_pilot_prd_v2.2.md]
 ---
+
+> **2026-12-04 — PRD v2.2 §9 now matches this decision.** It adopts Colour System v1 (27 Sep 2026):
+> the same `primary`, `text`, surface, tint, status and `sos` values as `AppPalette`. So the PRD is
+> now the source and this entry no longer overrides it. The filename keeps "supersedes" only
+> because code and an archived entry link to it.
 
 ## The rule
 
@@ -51,6 +56,17 @@ are gone, so the old canvas blue cannot creep back in.
 
 ## When to revisit
 
-When PRD §9 is rewritten to match, drop the "supersedes" framing. If a field
-test shows dark mode is hard to read in direct sun, reconsider whether dark
-should be offered at all versus only following the phone.
+~~When PRD §9 is rewritten to match, drop the "supersedes" framing.~~ Done
+2026-12-04: PRD v2.2 §9 matches. What v2.2 adds that the code does not yet have:
+
+- **Two status pairs from §9.3 have no token:** unconfirmed / pending
+  (`#4A5B75` on `#EEF2F7`) and replaced (`#0E4C92` on `#E7EEF8`; the PRD gives
+  no dark values). Add them with dark pairs and contrast tests before a screen
+  needs them.
+- **Type is now `[D]`** (§9.4): Poppins 500/600 display, Anek Latin body, Anek
+  Tamil — not the General Sans / Noto Sans Tamil / JetBrains Mono that
+  `AppTokens` names. Tracked in CLAUDE.md "Known loose ends".
+- **Default theme follows the phone** (§9.4), with the Profile override visible.
+
+If a field test shows dark mode is hard to read in direct sun, reconsider
+whether dark should be offered at all versus only following the phone.
