@@ -1,6 +1,5 @@
 /// How a past shift ended, as the server recorded it.
 ///
-/// Disputed (S-27) joins this when disputes are built.
 enum ShiftOutcome {
   /// Worked and checked out.
   completed,
@@ -8,6 +7,11 @@ enum ShiftOutcome {
   /// Marked absent. Shown to the Partner with the recorded reason, because it
   /// is a mark that affects their income (HIST-04).
   noShow,
+
+  /// An outcome this build does not know (a `DISPUTED` record, until S-27 is
+  /// built). Kept in the list — a past shift is never dropped — but counted
+  /// neither as earned nor as absent.
+  unknown,
 }
 
 /// One past shift in History (S-26) — the fields HIST-02 names: date, role,

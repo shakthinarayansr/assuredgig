@@ -4,7 +4,7 @@ status: open
 date: 2026-12-04
 owner: backend
 tags: [api, home, jobs, contract]
-links: [2026-09-08-stub-openapi-spec.md, 2026-09-09-ops-support-number.md]
+links: [2026-09-08-stub-openapi-spec.md, 2026-09-09-ops-support-number.md, ../../docs/backend_api_requirements.md]
 ---
 
 ## What
@@ -50,6 +50,14 @@ and return distinct error codes rather than a generic failure.
 | 8 | `POST /v1/bookings/{id}/confirmation` | The **Confirm Mon** tag becoming **Confirmed** | already confirmed, shift cancelled | Yes |
 | 9 | `POST /v1/uploads/presign` + `POST /v1/bookings/{id}/check-in` | **Check in when you arrive** | outside geofence, outside window, integrity rejected | Yes (build phase 5) |
 | 10 | `POST /v1/jobs/{id}/applications` · `DELETE …` | Apply / undo on Jobs | already applied, job closed, not yet vetted | **No.** Same as #5 |
+
+### Where the detail lives
+
+- **For the backend team:** `docs/backend_api_requirements.md` has full request and response
+  examples, field tables, enum values and error codes.
+- **In the app:** wire models are in `lib/sources/api/models/`, mappers in `lib/data/mappers/`, and
+  domain entities in `lib/domain/entities/`. Tests are `test/sources/api/models_test.dart` and
+  `test/data/mappers_test.dart`.
 
 ## Why now
 

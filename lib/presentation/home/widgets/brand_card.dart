@@ -216,7 +216,7 @@ class _Stats extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
     final locale = localeTag(context);
-    final month = DateFormat.MMM(locale).format(now);
+    final month = DateFormat.MMM(locale).format(summary.month ?? now);
     final rating = summary.rating;
 
     final cells = <Widget>[

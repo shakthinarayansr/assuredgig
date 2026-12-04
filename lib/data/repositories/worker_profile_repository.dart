@@ -43,6 +43,7 @@ class GetWorkerProfileFromApi implements GetWorkerProfile {
     missingFields: dto.missingFields
         .map(ProfileRequirementWire.fromWire)
         .toList(growable: false),
+    registeredAt: dto.createdAt,
   );
 
   AuthFailure _failureFor(ApiException error) => switch (error.kind) {

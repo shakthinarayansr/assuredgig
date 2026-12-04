@@ -27,6 +27,7 @@ class WorkerProfileResponse {
     this.homeLat,
     this.homeLng,
     this.profilePhotoKey,
+    this.createdAt,
   });
 
   factory WorkerProfileResponse.fromJson(Map<String, dynamic> json) {
@@ -49,6 +50,11 @@ class WorkerProfileResponse {
       homeLat: (json['homeLat'] as num?)?.toDouble(),
       homeLng: (json['homeLng'] as num?)?.toDouble(),
       profilePhotoKey: json['profilePhotoKey'] as String?,
+      // Proposed (`2026-12-04-home-screen-api-contract.md`): the vetting card
+      // shows when the Partner registered. Not sent by the live backend yet.
+      createdAt: DateTime.tryParse(
+        json['createdAt'] as String? ?? '',
+      )?.toLocal(),
     );
   }
 
@@ -70,6 +76,7 @@ class WorkerProfileResponse {
   final String? profilePhotoKey;
   final bool profileComplete;
   final List<String> missingFields;
+  final DateTime? createdAt;
 }
 
 /// Talks to the worker endpoints.

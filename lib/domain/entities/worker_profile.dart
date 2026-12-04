@@ -30,6 +30,7 @@ class WorkerProfile {
     this.homeLat,
     this.homeLng,
     this.profilePhotoKey,
+    this.registeredAt,
   });
 
   final String id;
@@ -68,6 +69,9 @@ class WorkerProfile {
 
   final bool profileComplete;
   final List<ProfileRequirement> missingFields;
+
+  /// When the account was created. Null until the server sends it.
+  final DateTime? registeredAt;
 
   /// True when onboarding has somewhere to send the Partner.
   ///

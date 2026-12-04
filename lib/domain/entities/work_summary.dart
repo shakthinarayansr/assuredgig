@@ -8,10 +8,15 @@ class WorkSummary {
     required this.monthEarnedPaise,
     required this.jobsDone,
     required this.onTimeStreak,
+    this.month,
     this.rating,
   });
 
-  /// Earned in the current calendar month, in paise.
+  /// The first day of the month [monthEarnedPaise] covers, as the server
+  /// counted it. Null when not sent; the card then labels it with today.
+  final DateTime? month;
+
+  /// Earned in [month], in paise.
   final int monthEarnedPaise;
 
   final int jobsDone;
