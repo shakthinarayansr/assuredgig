@@ -9,7 +9,21 @@ import '../../l10n/app_localizations.dart';
 import '../common/empty_state.dart';
 import '../common/money.dart';
 
-/// S-26 — the History tab: past shifts and what they paid (HIST-02), with
+/// S-26 as its own screen, opened from Profile's Work history row: the list
+/// under an app bar, so back returns to Profile.
+class WorkHistoryPage extends StatelessWidget {
+  const WorkHistoryPage({required this.records, super.key});
+
+  final List<ShiftRecord> records;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: Text(AppL10n.of(context).profileWorkHistory)),
+    body: HistoryScreen(records: records),
+  );
+}
+
+/// S-26 — Work history: past shifts and what they paid (HIST-02), with
 /// no-shows shown alongside and their recorded reason (HIST-04).
 ///
 /// Takes its records rather than fetching them. There is no history endpoint

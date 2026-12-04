@@ -451,6 +451,36 @@ That is the build list — do not invent screens outside it. IA is three tabs (S
 Profile) plus shift detail and attendance, one level deep, plus global SOS. The crew lead adds no
 tab. §11 lists the acceptance criteria the app is tested against.
 
+### ⚠ Deviation: the Home design (decided 4 Dec 2026, branch `home-bottom-nav`)
+
+The team chose to build the Home design ("Mobile app design decisions" artifact) **as drawn**,
+over PRD v2.2. In the app this means:
+
+- **Tabs are Home / Jobs / Profile**, not Shifts / History / Profile. Work history moves under
+  Profile as a pushed screen. `/shifts` redirects to `/home`.
+- **Home carries a dashboard**: a brand card with greeting, earnings this month, jobs done,
+  rating, and an on-time streak. This contradicts PRD §3 "no home dashboard" `[D]` and BRD §4.2
+  (gamification) `[D]`.
+- **A Jobs tab** (open jobs, apply, applied) — self-service browse, which BRD §4.2 / PRD §8 list as
+  not built `[D]`. It is an empty state until a backend exists; offers are pushed by ops today.
+
+Both `[D]` rules require a recorded scope change to reopen (BRD tag definitions). **This note is
+the engineering record, not that approval** — get it into the BRD/PRD before the branch merges.
+
+Held to the documents even inside the design:
+
+- **No business name on an offer** (BR-03). `ShiftOffer` has no venue field; the design's offer card
+  shows a hall name, and the app shows the area.
+- **Colours and type are v2.2 §9**, not the design's `#0B6BFF` and Plus Jakarta Sans. The design's
+  gradient brand card is solid ink (`BrandCardColors`), because §9.4 rules out gradients.
+- **No fake shift illustration** on the nothing-booked card (PRD §4.2).
+- **Help, Call us, check-in and offer replies are unwired** until S-30, the ops number, attendance
+  and the outbox exist. Each control hides or disables itself; none is a dead end.
+
+Still open from the design: there is **no app bar, so no persistent SOS slot**. When SOS is built it
+goes in `HomeShell`, reachable from every tab. The checked-in copy ("ask the manager for the
+4-digit code to clock out") is the design's, not S-18, so revisit it when check-out is built.
+
 ---
 
 ## 8. Open items

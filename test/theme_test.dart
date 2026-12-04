@@ -85,6 +85,13 @@ void main() {
         // says what is missing and so must be read, and the slow-line banner.
         'textMuted on divider': (p.textMuted, p.divider),
         'text on warningSurface': (p.text, p.warningSurface),
+        // Home: the count badge uses bg as its "on" colour; icons in Home
+        // and Profile tiles are primaryPressed (PRD §9.1 assigns it to icons)
+        // on sky or a card; the vetting card's "In progress" is primary.
+        'bg on danger': (p.bg, p.danger),
+        'primaryPressed on sky': (p.primaryPressed, p.sky),
+        'primaryPressed on surface': (p.primaryPressed, p.surface),
+        'primary on surface': (p.primary, p.surface),
       };
 
       for (final pair in pairs.entries) {
@@ -115,6 +122,29 @@ void main() {
       _contrast(ShiftCardColors.chipText, ShiftCardColors.chipBg),
       greaterThanOrEqualTo(4.5),
     );
+  });
+
+  test('brand card text pairs are at least 4.5:1', () {
+    final pairs = <String, (Color, Color)>{
+      'text on body': (BrandCardColors.text, BrandCardColors.body),
+      'textMuted on body': (BrandCardColors.textMuted, BrandCardColors.body),
+      'pending pill': (
+        BrandCardColors.pendingPillText,
+        BrandCardColors.pendingPill,
+      ),
+      'verified pill': (
+        BrandCardColors.verifiedPillText,
+        BrandCardColors.verifiedPill,
+      ),
+    };
+    for (final pair in pairs.entries) {
+      final (fg, bg) = pair.value;
+      expect(
+        _contrast(fg, bg),
+        greaterThanOrEqualTo(4.5),
+        reason: '${pair.key} is below 4.5:1',
+      );
+    }
   });
 }
 

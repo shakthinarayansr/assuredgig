@@ -168,3 +168,30 @@ abstract final class ShiftCardColors {
   static Color? border(Brightness brightness) =>
       brightness == Brightness.light ? borderLight : null;
 }
+
+/// The brand card at the top of Home: ink body, white text — **identical in
+/// both themes**, like [ShiftCardColors].
+///
+/// The Home design draws it as a dark gradient; PRD v2.2 §9.4 rules out
+/// gradients, so it is one solid ink (`text` from the light palette). Status
+/// pills on it carry their own surface, so they read the same on any card.
+/// In dark mode the ink sits close to the page, so a hairline outlines it.
+abstract final class BrandCardColors {
+  static const Color body = Color(0xFF0F2744);
+  static const Color text = Color(0xFFFFFFFF);
+  static const Color textMuted = Color(0xFFA9B3D1);
+
+  /// Hairlines and the icon wells inside the card. Decoration, never text.
+  static const Color line = Color(0x1FFFFFFF);
+
+  static const Color pendingPill = Color(0xFFFFF0D6);
+  static const Color pendingPillText = Color(0xFF8A5300);
+  static const Color verifiedPill = Color(0xFFDDF4EA);
+  static const Color verifiedPillText = Color(0xFF17784F);
+
+  static const Color borderDark = Color(0xFF25325A);
+
+  /// Null in light mode, by design.
+  static Color? border(Brightness brightness) =>
+      brightness == Brightness.dark ? borderDark : null;
+}

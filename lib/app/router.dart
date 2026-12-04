@@ -4,24 +4,33 @@ import '../core/l10n/locale_controller.dart';
 import '../domain/entities/shift_record.dart';
 import '../domain/usecases/verify_otp.dart';
 import '../presentation/history/history_screen.dart';
+import '../presentation/home/home_feed.dart';
+import '../presentation/home/home_screen.dart';
 import '../presentation/home/home_shell.dart';
+import '../presentation/jobs/jobs_screen.dart';
 import '../presentation/login/language_screen.dart';
 import '../presentation/login/login_screen.dart';
 import '../presentation/profile/profile_screen.dart';
-import '../presentation/shifts/shifts_screen.dart';
 import 'di.dart';
 
 /// Route names, referenced rather than typed as literals at call sites so a
 /// notification deep link and a screen push cannot drift apart (TRD §10).
 abstract final class Routes {
-  /// Where a signed-in Partner lands. Always the Shifts tab — there is no
-  /// dashboard in front of it (PRD §3).
-  static const String home = shifts;
+  /// Where a signed-in Partner lands: the Home tab, first bottom tab.
+  static const String home = '/home';
 
-  /// S-11 — first bottom tab.
-  static const String shifts = '/shifts';
+  /// The Home tab's path before the Home design renamed it. Kept as a
+  /// redirect, because paths are the contract with push payloads.
+  static const String legacyShifts = '/shifts';
 
-  /// S-26 — second bottom tab.
+  /// Second bottom tab.
+  static const String jobs = '/jobs';
+
+  /// S-21 — third bottom tab: profile home, appearance and language (S-29).
+  static const String profile = '/profile';
+
+  /// S-26 — Work history, pushed over the tabs from Profile so back returns
+  /// there.
   static const String history = '/history';
 
   /// S-01. The first screen on a fresh install, before anything else (AUTH-01).
@@ -29,11 +38,6 @@ abstract final class Routes {
 
   /// S-02 and S-03 — number entry and code entry, under one bloc.
   static const String login = '/login';
-
-  /// S-21 — profile home, with appearance and language (S-29). Pushed over
-  /// the tabs from the avatar in the app bar, so back returns to the tab the
-  /// Partner came from.
-  static const String profile = '/profile';
 }
 
 /// The router.
@@ -75,6 +79,10 @@ GoRouter buildRouter({String? initialLocation}) {
           },
         ),
       ),
+      GoRoute(
+        path: Routes.legacyShifts,
+        redirect: (context, state) => Routes.home,
+      ),
       // The tabs. `indexedStack` keeps each tab's screen alive while another
       // is showing, so switching back does not lose a scroll position or
       // refetch what was already on screen.
@@ -86,8 +94,9 @@ GoRouter buildRouter({String? initialLocation}) {
             index,
             initialLocation: index == shell.currentIndex,
           ),
-          onOpenProfile: () => context.push(Routes.profile),
           onSessionExpired: () => context.go(Routes.login),
+          // homeBadgeCount stays 0: with no offers endpoint, nothing is
+          // waiting for a reply.
           child: shell,
         ),
         // One branch per HomeTab, in the same order.
@@ -95,26 +104,42 @@ GoRouter buildRouter({String? initialLocation}) {
           StatefulShellBranch(
             routes: <RouteBase>[
               GoRoute(
-                path: Routes.shifts,
-                builder: (context, state) => const ShiftsScreen(),
+                path: Routes.home,
+                // No offers, bookings or summary endpoint yet — see HomeFeed.
+                // Help, calling ops, check-in and offer replies stay unwired
+                // until their screens and the outbox exist.
+                builder: (context, state) => HomeScreen(
+                  feed: HomeFeed.empty,
+                  onOpenJobs: () => context.go(Routes.jobs),
+                ),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: <RouteBase>[
               GoRoute(
-                path: Routes.history,
-                // No history endpoint yet — see HistoryScreen.
-                builder: (context, state) =>
-                    const HistoryScreen(records: <ShiftRecord>[]),
+                path: Routes.jobs,
+                builder: (context, state) => const JobsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: <RouteBase>[
+              GoRoute(
+                path: Routes.profile,
+                builder: (context, state) => ProfileScreen(
+                  onOpenHistory: () => context.push(Routes.history),
+                ),
               ),
             ],
           ),
         ],
       ),
       GoRoute(
-        path: Routes.profile,
-        builder: (context, state) => const ProfileScreen(),
+        path: Routes.history,
+        // No history endpoint yet — see HistoryScreen.
+        builder: (context, state) =>
+            const WorkHistoryPage(records: <ShiftRecord>[]),
       ),
     ],
   );

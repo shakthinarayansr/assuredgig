@@ -238,29 +238,312 @@
   "@profileLanguageHeading": {
     "description": "Section heading for changing the app language (S-29, AUTH-03)."
   },
-  "navShifts": "Shifts",
-  "@navShifts": {
-    "description": "Bottom tab: offers, bookings and the active shift. The tab the app opens on."
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Bottom tab: the screen the app opens on — today's shift, offers waiting for a reply, upcoming bookings."
   },
-  "navHistory": "History",
-  "@navHistory": {
-    "description": "Bottom tab: past shifts and money earned."
+  "navJobs": "Jobs",
+  "@navJobs": {
+    "description": "Bottom tab: jobs near the Partner."
   },
-  "headerOpenProfile": "Open your profile",
-  "@headerOpenProfile": {
-    "description": "Screen-reader label for the name and photo in the app bar, which open the profile."
+  "navProfile": "Profile",
+  "@navProfile": {
+    "description": "Bottom tab: the Partner's record and settings."
   },
-  "headerNameFallback": "Your profile",
-  "@headerNameFallback": {
-    "description": "Shown beside the avatar in the app bar when the Partner's name is not known yet."
+  "homeHelp": "Help",
+  "@homeHelp": {
+    "description": "Tooltip and screen-reader label for the help button on the Home brand card."
   },
-  "shiftsEmptyTitle": "No shift offers yet",
-  "@shiftsEmptyTitle": {
-    "description": "Empty Shifts tab heading (S-11)."
+  "homeGreetingMorning": "Good morning,",
+  "@homeGreetingMorning": {
+    "description": "Greeting above the Partner's name, before noon. Ends with a comma because the name follows on the next line."
   },
-  "shiftsEmptyBody": "When a shift near you matches your work, it appears here and we send you a notification.",
-  "@shiftsEmptyBody": {
-    "description": "Empty Shifts tab body. Says what to expect, so an empty list does not read as broken."
+  "homeGreetingAfternoon": "Good afternoon,",
+  "@homeGreetingAfternoon": {
+    "description": "Greeting above the Partner's name, noon to 5 PM."
+  },
+  "homeGreetingEvening": "Good evening,",
+  "@homeGreetingEvening": {
+    "description": "Greeting above the Partner's name, after 5 PM."
+  },
+  "homeDateArea": "{date} · {area}",
+  "@homeDateArea": {
+    "description": "Today's date and the Partner's home area, under their name.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "area": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStatusPending": "Your details are being checked",
+  "@homeStatusPending": {
+    "description": "Pill on the Home brand card while ops vets a new Partner."
+  },
+  "homeStatusVerified": "Verified · ready for your first job",
+  "@homeStatusVerified": {
+    "description": "Pill on the Home brand card once vetted, before any work is done."
+  },
+  "homeStatEarned": "Earned in {month}",
+  "@homeStatEarned": {
+    "description": "Label under the money earned this month, on the Home brand card.",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStatJobsDone": "Jobs done",
+  "@homeStatJobsDone": {
+    "description": "Label under the number of shifts completed."
+  },
+  "homeStatRating": "Rating",
+  "@homeStatRating": {
+    "description": "Label under the Partner's rating."
+  },
+  "homeVettingEyebrow": "What happens next",
+  "@homeVettingEyebrow": {
+    "description": "Small heading on the card shown while a new Partner is being vetted (S-10)."
+  },
+  "homeVettingTitle": "We're checking your details",
+  "@homeVettingTitle": {
+    "description": "Heading of the vetting card."
+  },
+  "homeVettingBody": "Usually within one working day. We'll send an SMS the moment you can apply.",
+  "@homeVettingBody": {
+    "description": "Says how long vetting takes and how the Partner will hear."
+  },
+  "homeVettingStepRegistered": "Registered",
+  "@homeVettingStepRegistered": {
+    "description": "First step of the vetting timeline: done."
+  },
+  "homeVettingStepChecking": "Team checks your photo and details",
+  "@homeVettingStepChecking": {
+    "description": "Second step of the vetting timeline: in progress."
+  },
+  "homeVettingInProgress": "In progress",
+  "@homeVettingInProgress": {
+    "description": "Status under the vetting step that is happening now."
+  },
+  "homeVettingStepApply": "Start applying for jobs",
+  "@homeVettingStepApply": {
+    "description": "Last step of the vetting timeline: not yet reached."
+  },
+  "homePreviewJobs": "Preview jobs",
+  "@homePreviewJobs": {
+    "description": "Button on the vetting card that opens the Jobs tab."
+  },
+  "homeCallUs": "Call us",
+  "@homeCallUs": {
+    "description": "Button on the vetting card that calls the ops team."
+  },
+  "homeToday": "Today",
+  "@homeToday": {
+    "description": "Band label on the card for today's booked shift."
+  },
+  "homeStartsInMinutes": "{minutes, plural, =1{Starts in 1 min} other{Starts in {minutes} min}}",
+  "@homeStartsInMinutes": {
+    "description": "Countdown on today's shift card, under an hour before start.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStartsAt": "Starts at {time}",
+  "@homeStartsAt": {
+    "description": "Today's shift card, more than an hour before start.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOnNow": "On now",
+  "@homeOnNow": {
+    "description": "Today's shift card, after the start time."
+  },
+  "homePayUnit": "for this shift",
+  "@homePayUnit": {
+    "description": "Small text under a pay figure."
+  },
+  "homeDistanceKm": "{km} km away",
+  "@homeDistanceKm": {
+    "description": "Chip with the distance from the Partner's home area.",
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTimeRange": "{start} – {end}",
+  "@homeTimeRange": {
+    "description": "Start and end time of a shift.",
+    "placeholders": {
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCheckIn": "Check in when you arrive",
+  "@homeCheckIn": {
+    "description": "Primary button on today's shift card."
+  },
+  "homeCheckInHint": "Uses your location and a quick photo. Works only at the place.",
+  "@homeCheckInHint": {
+    "description": "Under the check-in button: what checking in needs."
+  },
+  "homeCheckedInAt": "Checked in at {time}",
+  "@homeCheckedInAt": {
+    "description": "Today's shift card after check-in.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeCheckedInHint": "When you finish, ask the manager for the 4-digit code to clock out.",
+  "@homeCheckedInHint": {
+    "description": "Under the checked-in confirmation. As drawn in the Home design; see CLAUDE.md §7 deviation note."
+  },
+  "homeNeedsReply": "Needs your reply",
+  "@homeNeedsReply": {
+    "description": "Heading above offers waiting for a yes or no."
+  },
+  "homeReplyBy": "Reply by {time}",
+  "@homeReplyBy": {
+    "description": "Band on an offer card: when it lapses.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHoursLeft": "{hours, plural, =0{Under 1 hr left} =1{1 hr left} other{{hours} hrs left}}",
+  "@homeHoursLeft": {
+    "description": "Pill on an offer card: time left to reply.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "homePicked": "You've been picked",
+  "@homePicked": {
+    "description": "Above the role on an offer card."
+  },
+  "homeDateTime": "{date} · {time}",
+  "@homeDateTime": {
+    "description": "Date and time range on an offer card.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAcceptOffer": "Yes, I'll come",
+  "@homeAcceptOffer": {
+    "description": "Accept button on an offer card."
+  },
+  "homeDeclineOffer": "I can't",
+  "@homeDeclineOffer": {
+    "description": "Decline button on an offer card."
+  },
+  "homeUpcoming": "Upcoming",
+  "@homeUpcoming": {
+    "description": "Heading above booked shifts."
+  },
+  "homeBookedCount": "{count} booked",
+  "@homeBookedCount": {
+    "description": "Count beside the Upcoming heading.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeConfirmed": "Confirmed",
+  "@homeConfirmed": {
+    "description": "Tag on a booked shift the Partner has confirmed."
+  },
+  "homeConfirmOn": "Confirm {day}",
+  "@homeConfirmOn": {
+    "description": "Tag on a booked shift: the day the confirmation prompt opens.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTimePlace": "{time} · {place}",
+  "@homeTimePlace": {
+    "description": "Start time and place on an upcoming shift row.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "homeNoWorkTitle": "No work booked yet",
+  "@homeNoWorkTitle": {
+    "description": "Home card when the Partner has nothing booked or offered."
+  },
+  "homeNoWorkBody": "Apply for jobs near you. When our team picks you, it shows up here and you get an SMS.",
+  "@homeNoWorkBody": {
+    "description": "Body of the nothing-booked card."
+  },
+  "homeSeeJobs": "See jobs near you",
+  "@homeSeeJobs": {
+    "description": "Button on the nothing-booked card that opens Jobs."
+  },
+  "homeAppliedCount": "{count, plural, =1{1 job applied} other{{count} jobs applied}}",
+  "@homeAppliedCount": {
+    "description": "Strip linking to the Partner's applications.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeAppliedWaiting": "Waiting for our team to decide",
+  "@homeAppliedWaiting": {
+    "description": "Under the applied count."
+  },
+  "homeStreak": "{count, plural, =1{1 job on time} other{{count} jobs in a row, on time}}",
+  "@homeStreak": {
+    "description": "On-time streak card.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "jobsEmptyTitle": "No open jobs right now",
+  "@jobsEmptyTitle": {
+    "description": "Empty Jobs tab heading."
+  },
+  "jobsEmptyBody": "We'll SMS you when one comes up near you.",
+  "@jobsEmptyBody": {
+    "description": "Empty Jobs tab body."
+  },
+  "profileWorkHeading": "Work and pay",
+  "@profileWorkHeading": {
+    "description": "Profile section heading above Work history."
+  },
+  "profileWorkHistory": "Work history",
+  "@profileWorkHistory": {
+    "description": "Profile row that opens past shifts; also that screen's title."
   },
   "historyEmptyTitle": "No past shifts yet",
   "@historyEmptyTitle": {

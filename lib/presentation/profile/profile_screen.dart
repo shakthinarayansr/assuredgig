@@ -7,8 +7,12 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/theme_controller.dart';
 import '../../l10n/app_localizations.dart';
 
-/// S-21 — Profile home, carrying the two app-wide settings a Partner can
-/// change at any time: appearance, and language (S-29, AUTH-03).
+/// S-21 — Profile home: the way into Work history, and the two app-wide
+/// settings a Partner can change at any time: appearance, and language (S-29,
+/// AUTH-03).
+///
+/// It is the third bottom tab. In the Home design, history lives here rather
+/// than in a tab of its own.
 ///
 /// Language sits inline rather than one level deeper because there are two
 /// choices; a screen to hold two rows is a tap nobody needs. Identity,
@@ -17,7 +21,10 @@ import '../../l10n/app_localizations.dart';
 ///
 /// Both switches rebuild in place — no restart, nothing lost.
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({this.onOpenHistory, super.key});
+
+  /// Opens Work history (S-26). Null hides the row.
+  final VoidCallback? onOpenHistory;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +42,19 @@ class ProfileScreen extends StatelessWidget {
         builder: (context, _) => ListView(
           padding: const EdgeInsets.fromLTRB(16, 24, 16, 32),
           children: <Widget>[
+            if (onOpenHistory != null) ...<Widget>[
+              _SectionHeading(title: l10n.profileWorkHeading),
+              _ChoiceGroup(
+                children: <Widget>[
+                  _LinkRow(
+                    icon: Icons.history,
+                    label: l10n.profileWorkHistory,
+                    onTap: onOpenHistory!,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 32),
+            ],
             _SectionHeading(
               title: l10n.profileAppearanceHeading,
               hint: l10n.profileAppearanceHint,
@@ -212,6 +232,55 @@ class _ChoiceRow extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A row that opens another screen: icon, label, chevron.
+class _LinkRow extends StatelessWidget {
+  const _LinkRow({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = AppPalette.of(context);
+
+    return Semantics(
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          // Minimum, never fixed — Tamil wraps taller (NFR-04).
+          constraints: const BoxConstraints(
+            minHeight: AppTheme.minTapTarget + 8,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            child: Row(
+              children: <Widget>[
+                Icon(icon, size: 24, color: palette.primaryPressed),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Text(
+                    label,
+                    style: Theme.of(
+                      context,
+                    ).textTheme.bodyLarge?.copyWith(color: palette.text),
+                  ),
+                ),
+                Icon(Icons.chevron_right, color: palette.textMuted),
+              ],
             ),
           ),
         ),
